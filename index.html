@@ -1,0 +1,2943 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turistička zajednica Općine Tomislavgrad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2d5016;
+            --secondary: #4a7c2a;
+            --accent: #8db596;
+            --light: #f8f9fa;
+            --dark: #1a2c0d;
+            --text: #333333;
+            --text-light: #6c757d;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        /* HEADER */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background-color: rgba(255, 255, 255, 0.98);
+            padding: 10px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* PAGE SECTIONS */
+        .page-section {
+            display: none;
+            padding: 100px 20px 80px;
+            min-height: 100vh;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        .detail-page {
+            display: none;
+            padding: 100px 20px 80px;
+            min-height: 100vh;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .detail-page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.3)), url('images/hero-panorama.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid var(--primary);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+            margin-left: 15px;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background-color: transparent;
+            color: var(--secondary);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        /* QUICK LINKS */
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 50px 0;
+        }
+
+        .quick-link-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .quick-link-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .quick-link-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* ABOUT */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .about-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            height: 400px;
+            background: url('images/about-tomislavgrad.jpg') center/cover no-repeat;
+        }
+
+        /* HIGHLIGHTS */
+        .highlights {
+            background-color: #f8f9fa;
+        }
+
+        .highlight-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-image {
+            height: 200px;
+            background-color: #dee2e6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* ACCOMMODATION */
+        .accommodation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .accommodation-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .accommodation-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .accommodation-image {
+            height: 200px;
+            background-color: #dee2e6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .accommodation-info {
+            padding: 20px;
+        }
+
+        .accommodation-info h3 {
+            margin-bottom: 10px;
+        }
+
+        .accommodation-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* EVENTS */
+        .events {
+            background-color: #f8f9fa;
+        }
+
+        .events-timeline {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .event-item {
+            display: flex;
+            margin-bottom: 40px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .event-item:hover {
+            transform: translateX(10px);
+        }
+
+        .event-date {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 100px;
+            margin-right: 30px;
+            z-index: 2;
+        }
+
+        .event-day {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .event-month {
+            font-size: 1rem;
+            display: block;
+        }
+
+        .event-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            flex: 1;
+        }
+
+        .event-content h3 {
+            margin-bottom: 10px;
+        }
+
+        .event-location {
+            color: var(--text-light);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .event-location i {
+            margin-right: 8px;
+        }
+
+        /* GALLERY */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 200px;
+            background-color: #dee2e6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            transition: transform 0.3s;
+            cursor: pointer;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        /* FEATURED SECTION */
+        .featured-section {
+            margin: 60px 0;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .see-more {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* DETAIL PAGE STYLES */
+        .detail-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 15px;
+        }
+
+        .detail-header h1 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .detail-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .detail-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .detail-image {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .detail-info {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .detail-main h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .detail-main p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .detail-sidebar {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            height: fit-content;
+        }
+
+        .info-item {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .info-item h4 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-item h4 i {
+            color: var(--secondary);
+        }
+
+        .gallery-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .gallery-preview-item {
+            height: 150px;
+            border-radius: 10px;
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery-preview-item:hover {
+            transform: scale(1.05);
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            margin-bottom: 30px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .back-button:hover {
+            background: var(--secondary);
+            transform: translateX(-5px);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .feature-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .feature-item i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* LIGHTBOX */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 2001;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            transform: translateY(-50%);
+        }
+
+        .lightbox-nav button {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            font-size: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .lightbox-nav button:hover {
+            background: rgba(255,255,255,0.4);
+        }
+
+        /* CONTACT */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .contact-details {
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .contact-icon {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .contact-text h4 {
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            transition: border 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 20px 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+
+        /* MAP */
+        .map-container {
+            height: 400px;
+            background-color: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 30px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .detail-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .btn {
+                display: block;
+                margin-bottom: 10px;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+            }
+            
+            section {
+                padding: 60px 20px;
+            }
+
+            .page-section {
+                padding: 80px 20px 60px;
+            }
+
+            .lightbox-nav {
+                padding: 0 10px;
+            }
+
+            .lightbox-nav button {
+                width: 40px;
+                height: 40px;
+                font-size: 1.5rem;
+            }
+
+            .quick-links {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .detail-header h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .event-item {
+                flex-direction: column;
+            }
+            
+            .event-date {
+                margin-right: 0;
+                margin-bottom: 15px;
+                align-self: flex-start;
+            }
+
+            .quick-links {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">&times;</button>
+        <div class="lightbox-nav">
+            <button id="lightboxPrev">&lt;</button>
+            <button id="lightboxNext">&gt;</button>
+        </div>
+        <img class="lightbox-content" id="lightboxImage" src="" alt="">
+    </div>
+
+    <!-- HEADER -->
+    <header id="header">
+        <nav>
+            <div class="logo" onclick="showPage('home')">
+                <h1>Tomislav<span>grad</span></h1>
+            </div>
+            <ul class="nav-links">
+                <li><a onclick="showPage('home')">Početna</a></li>
+                <li><a onclick="showPage('about')">O Tomislavgradu</a></li>
+                <li><a onclick="showPage('highlights')">Atrakcije</a></li>
+                <li><a onclick="showPage('accommodation')">Smještaj</a></li>
+                <li><a onclick="showPage('events')">Događaji</a></li>
+                <li><a onclick="showPage('gallery')">Galerija</a></li>
+                <li><a onclick="showPage('contact')">Kontakt</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home-hero">
+        <div class="hero-content">
+            <h1>Dočekajte ljepotu Tomislavgrada</h1>
+            <p>Otkrijte čaroliju Duvanjskog polja, planine Vran i bogate kulturne baštine</p>
+            <div>
+                <a class="btn" onclick="showPage('about')">Istražite</a>
+                <a class="btn btn-outline" onclick="showPage('contact')">Kontaktirajte nas</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE SECTIONS -->
+    
+    <!-- HOME PAGE -->
+    <div class="page-section" id="home-page">
+        <section>
+            <div class="section-title">
+                <h2>Dobrodošli u Tomislavgrad</h2>
+                <p>Otkrijte ljepotu zapadne Hercegovine</p>
+            </div>
+
+            <!-- Brzi linkovi -->
+            <div class="quick-links">
+                <div class="quick-link-card" onclick="showPage('about')">
+                    <div class="quick-link-icon">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h3>O Gradu</h3>
+                    <p>Upoznajte bogatu povijest</p>
+                </div>
+                <div class="quick-link-card" onclick="showPage('highlights')">
+                    <div class="quick-link-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <h3>Atrakcije</h3>
+                    <p>Istražite prirodne ljepote</p>
+                </div>
+                <div class="quick-link-card" onclick="showPage('accommodation')">
+                    <div class="quick-link-icon">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <h3>Smještaj</h3>
+                    <p>Pronađite savršen odmor</p>
+                </div>
+                <div class="quick-link-card" onclick="showPage('events')">
+                    <div class="quick-link-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Događaji</h3>
+                    <p>Budite dio događanja</p>
+                </div>
+            </div>
+
+            <!-- O Gradu (kratka verzija) -->
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Dragocjeno blago Hercegovine</h2>
+                    <p>Tomislavgrad, smješten na nadmorskoj visini od 900 metara u prekrasnom Duvanjskom polju, predstavlja jedan od najznačajnijih turističkih centara zapadne Hercegovine.</p>
+                    <p>Okružen impozantnim planinama Vran, Radušom i Bitovnjom, grad nudi predivan pogled na jedno od najvećih krških polja u BiH.</p>
+                    <button class="btn" onclick="showPage('about')">Saznajte više</button>
+                </div>
+                <div class="about-image">
+                    <!-- Slika Tomislavgrada -->
+                </div>
+            </div>
+
+            <!-- Istaknute atrakcije -->
+            <div class="featured-section">
+                <div class="section-title">
+                    <h2>Istaknute atrakcije</h2>
+                    <p>Otkrijte najpopularnije destinacije</p>
+                </div>
+                <div class="highlight-cards">
+                    <div class="card" onclick="showDetail('attraction', 'duvanjsko-polje')">
+                        <div class="card-image" style="background-image: url('images/duvanjsko-polje.jpg')"></div>
+                        <div class="card-content">
+                            <h3>Duvanjsko polje</h3>
+                            <p>Prostrano krško polje dugo 22 km, idealno za šetnje i biciklizam.</p>
+                        </div>
+                    </div>
+                    <div class="card" onclick="showDetail('attraction', 'planina-vran')">
+                        <div class="card-image" style="background-image: url('images/planina-vran.jpg')"></div>
+                        <div class="card-content">
+                            <h3>Planina Vran</h3>
+                            <p>Najviši vrh (2074 m) sa prekrasnim pogledom na regiju.</p>
+                        </div>
+                    </div>
+                    <div class="card" onclick="showDetail('attraction', 'crkva-tomislavgrad')">
+                        <div class="card-image" style="background-image: url('images/crkva-tomislavgrad.jpg')"></div>
+                        <div class="card-content">
+                            <h3>Povijesna jezgra</h3>
+                            <p>Šetnja kroz povijesni centar grada s bogatom arhitekturom.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="see-more">
+                    <button class="btn btn-secondary" onclick="showPage('highlights')">Vidi sve atrakcije</button>
+                </div>
+            </div>
+
+            <!-- Istaknuti smještaj -->
+            <div class="featured-section">
+                <div class="section-title">
+                    <h2>Preporučeni smještaj</h2>
+                    <p>Najbolji izbor za ugodan boravak</p>
+                </div>
+                <div class="accommodation-grid">
+                    <div class="accommodation-card" onclick="showDetail('accommodation', 'hotel-tomislav')">
+                        <div class="accommodation-image" style="background-image: url('images/hotel-tomislav.jpg')"></div>
+                        <div class="accommodation-info">
+                            <h3>Hotel Tomislav</h3>
+                            <p>Modern hotel u srcu grada sa wellness centrom.</p>
+                            <div class="accommodation-meta">
+                                <span><i class="fas fa-star"></i> 4.5</span>
+                                <span><i class="fas fa-euro-sign"></i> Od 70€</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accommodation-card" onclick="showDetail('accommodation', 'seoski-turizam')">
+                        <div class="accommodation-image" style="background-image: url('images/seoski-turizam.jpg')"></div>
+                        <div class="accommodation-info">
+                            <h3>Seosko domaćinstvo</h3>
+                            <p>Autentično iskustvo života na selu.</p>
+                            <div class="accommodation-meta">
+                                <span><i class="fas fa-star"></i> 4.8</span>
+                                <span><i class="fas fa-euro-sign"></i> Od 40€</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accommodation-card" onclick="showDetail('accommodation', 'apartmani-vran')">
+                        <div class="accommodation-image" style="background-image: url('images/apartmani-vran.jpg')"></div>
+                        <div class="accommodation-info">
+                            <h3>Apartmani "Vran"</h3>
+                            <p>Udobni apartmani sa pogledom na planinu.</p>
+                            <div class="accommodation-meta">
+                                <span><i class="fas fa-star"></i> 4.6</span>
+                                <span><i class="fas fa-euro-sign"></i> Od 50€</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="see-more">
+                    <button class="btn btn-secondary" onclick="showPage('accommodation')">Vidi sve smještaje</button>
+                </div>
+            </div>
+
+            <!-- Nadolazeći događaji -->
+            <div class="featured-section">
+                <div class="section-title">
+                    <h2>Nadolazeći događaji</h2>
+                    <p>Budite dio bogatog kulturnog života</p>
+                </div>
+                <div class="events-timeline">
+                    <div class="event-item" onclick="showDetail('event', 'duvanjsko-ljeto')">
+                        <div class="event-date">
+                            <span class="event-day">15</span>
+                            <span class="event-month">Lip</span>
+                        </div>
+                        <div class="event-content">
+                            <h3>Duvanjsko ljeto</h3>
+                            <p class="event-location"><i class="fas fa-map-marker-alt"></i> Gradski trg</p>
+                            <p>Godišnji kulturno-zabavni festival sa koncertima i izložbama.</p>
+                        </div>
+                    </div>
+                    <div class="event-item" onclick="showDetail('event', 'planinarski-maraton')">
+                        <div class="event-date">
+                            <span class="event-day">08</span>
+                            <span class="event-month">Kol</span>
+                        </div>
+                        <div class="event-content">
+                            <h3>Planinarski maraton</h3>
+                            <p class="event-location"><i class="fas fa-map-marker-alt"></i> Planina Vran</p>
+                            <p>Takmičenje planinara na najvišem vrhu regije.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="see-more">
+                    <button class="btn btn-secondary" onclick="showPage('events')">Vidi sve događaje</button>
+                </div>
+            </div>
+
+            <!-- Galerija (preview) -->
+            <div class="featured-section">
+                <div class="section-title">
+                    <h2>Galerija</h2>
+                    <p>Pogledajte ljepotu Tomislavgrada</p>
+                </div>
+                <div class="gallery-grid">
+                    <div class="gallery-item" style="background-image: url('images/galerija1.jpg')" onclick="openLightbox(0)"></div>
+                    <div class="gallery-item" style="background-image: url('images/galerija2.jpg')" onclick="openLightbox(1)"></div>
+                    <div class="gallery-item" style="background-image: url('images/galerija3.jpg')" onclick="openLightbox(2)"></div>
+                    <div class="gallery-item" style="background-image: url('images/galerija4.jpg')" onclick="openLightbox(3)"></div>
+                </div>
+                <div class="see-more">
+                    <button class="btn btn-secondary" onclick="showPage('gallery')">Vidi cijelu galeriju</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div class="page-section" id="about-page">
+        <section id="about">
+            <div class="section-title">
+                <h2>O Tomislavgradu</h2>
+                <p>Detaljnije o našem prekrasnom gradu</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Dragocjeno blago Hercegovine</h2>
+                    <p>Tomislavgrad, smješten na nadmorskoj visini od 900 metara u prekrasnom Duvanjskom polju, predstavlja jedan od najznačajnijih turističkih centara zapadne Hercegovine. Okružen impozantnim planinama Vran, Radušom i Bitovnjom, grad nudi predivan pogled na jedno od najvećih krških polja u BiH.</p>
+                    <p>Kroz bogatu historiju, ovaj kraj je bio naseljen još od ilirskog doba, a današnji naziv nosi u čast hrvatskog kralja Tomislava. Središte grada karakterizira autentična arhitektura s crkvom Uznesenja Blažene Djevice Marije koja dominira panoramom. Bogata kulturna baština, autentična hercegovačka gastronomija i legendarna gostoljubivost stanovnika čine Tomislavgrad idealnom destinacijom za sve ljubitelje prirode, tradicije i mirnog odmora.</p>
+                    <h3>Povijest</h3>
+                    <p>Područje Tomislavgrada bilo je naseljeno još u pretpovijesno doba, o čemu svjedoče brojni arheološki nalazi. Kroz historiju, grad je mijenjao imena - od antičkog Daelminium do srednjovjekovnog Županjac, da bi 1928. godine dobio današnje ime u čast kralja Tomislava.</p>
+                    <h3>Geografija</h3>
+                    <p>Tomislavgrad se nalazi u Duvanjskom polju, jednom od najvećih krških polja u Bosni i Hercegovini. Okružen je planinama Vran (2074 m), Raduša (1967 m) i Bitovnjom (1400 m), što čini ovaj kraj idealnim za planinarenje i prirodne ljepote.</p>
+                </div>
+                <div class="about-image">
+                    <!-- Slika Tomislavgrada -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- HIGHLIGHTS PAGE -->
+    <div class="page-section" id="highlights-page">
+        <section class="highlights" id="highlights">
+            <div class="section-title">
+                <h2>Sve turističke atrakcije</h2>
+                <p>Otkrijte sve prirodne i kulturne znamenitosti</p>
+            </div>
+            <div class="highlight-cards">
+                <div class="card" onclick="showDetail('attraction', 'duvanjsko-polje')">
+                    <div class="card-image" style="background-image: url('images/duvanjsko-polje.jpg')"></div>
+                    <div class="card-content">
+                        <h3>Duvanjsko polje</h3>
+                        <p>Prostrano krško polje dugo 22 km, okruženo planinama, idealno za šetnje, biciklizam i uživanje u netaknutoj prirodi.</p>
+                    </div>
+                </div>
+                <div class="card" onclick="showDetail('attraction', 'planina-vran')">
+                    <div class="card-image" style="background-image: url('images/planina-vran.jpg')"></div>
+                    <div class="card-content">
+                        <h3>Planina Vran</h3>
+                        <p>Najviši vrh (2074 m) nudi prekrasan pogled na cijelu regiju. Popularna destinacija za planinare i ljubitelje prirode.</p>
+                    </div>
+                </div>
+                <div class="card" onclick="showDetail('attraction', 'crkva-tomislavgrad')">
+                    <div class="card-image" style="background-image: url('images/crkva-tomislavgrad.jpg')"></div>
+                    <div class="card-content">
+                        <h3>Povijesna jezgra</h3>
+                        <p>Šetnja kroz povijesni centar grada otkriva bogatu arhitekturu i kulturnu baštinu stoljeća.</p>
+                    </div>
+                </div>
+                <div class="card" onclick="showDetail('attraction', 'planina-radusa')">
+                    <div class="card-image" style="background-image: url('images/planina-radusa.jpg')"></div>
+                    <div class="card-content">
+                        <h3>Planina Raduša</h3>
+                        <p>Planina visoka 1967 metara sa prekrasnim šumama i planinarskim stazama.</p>
+                    </div>
+                </div>
+                <div class="card" onclick="showDetail('attraction', 'izvori')">
+                    <div class="card-image" style="background-image: url('images/izvori.jpg')"></div>
+                    <div class="card-content">
+                        <h3>Prirodni izvori</h3>
+                        <p>Brojni kristalno čisti izvori i rijeke koje izviru u okolnim planinama.</p>
+                    </div>
+                </div>
+                <div class="card" onclick="showDetail('attraction', 'etno-selo')">
+                    <div class="card-image" style="background-image: url('images/etno-selo.jpg')"></div>
+                    <div class="card-content">
+                        <h3>Etno selo</h3>
+                        <p>Autentično etno selo koje očuva tradiciju i način života starih vremena.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ACCOMMODATION PAGE -->
+    <div class="page-section" id="accommodation-page">
+        <section id="accommodation">
+            <div class="section-title">
+                <h2>Smještaj</h2>
+                <p>Pronađite savršeno mjesto za odmor</p>
+            </div>
+            <div class="accommodation-grid">
+                <div class="accommodation-card" onclick="showDetail('accommodation', 'hotel-tomislav')">
+                    <div class="accommodation-image" style="background-image: url('images/hotel-tomislav.jpg')"></div>
+                    <div class="accommodation-info">
+                        <h3>Hotel Tomislav</h3>
+                        <p>Modern hotel u srcu grada sa svim sadržajima za ugodan boravak.</p>
+                        <div class="accommodation-meta">
+                            <span><i class="fas fa-star"></i> 4.5</span>
+                            <span><i class="fas fa-euro-sign"></i> Od 70€</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="accommodation-card" onclick="showDetail('accommodation', 'seoski-turizam')">
+                    <div class="accommodation-image" style="background-image: url('images/seoski-turizam.jpg')"></div>
+                    <div class="accommodation-info">
+                        <h3>Seosko domaćinstvo "Duvanjsko"</h3>
+                        <p>Autentično iskustvo života na selu sa domaćom hranom i tradicijom.</p>
+                        <div class="accommodation-meta">
+                            <span><i class="fas fa-star"></i> 4.8</span>
+                            <span><i class="fas fa-euro-sign"></i> Od 40€</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="accommodation-card" onclick="showDetail('accommodation', 'apartmani-vran')">
+                    <div class="accommodation-image" style="background-image: url('images/apartmani-vran.jpg')"></div>
+                    <div class="accommodation-info">
+                        <h3>Apartmani "Vran"</h3>
+                        <p>Udobni apartmani sa pogledom na planinu Vran, idealni za obitelji.</p>
+                        <div class="accommodation-meta">
+                            <span><i class="fas fa-star"></i> 4.6</span>
+                            <span><i class="fas fa-euro-sign"></i> Od 50€</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="accommodation-card" onclick="showDetail('accommodation', 'vila-mir')">
+                    <div class="accommodation-image" style="background-image: url('images/vila-mir.jpg')"></div>
+                    <div class="accommodation-info">
+                        <h3>Vila "Mir"</h3>
+                        <p>Luksuzna vila sa bazenom i vrtom, idealna za porodična okupljanja.</p>
+                        <div class="accommodation-meta">
+                            <span><i class="fas fa-star"></i> 4.9</span>
+                            <span><i class="fas fa-euro-sign"></i> Od 120€</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="accommodation-card" onclick="showDetail('accommodation', 'guesthouse')">
+                    <div class="accommodation-image" style="background-image: url('images/guesthouse.jpg')"></div>
+                    <div class="accommodation-info">
+                        <h3>Guest House "Planina"</h3>
+                        <p>Ugodan guest house na obroncima planine, savršen za planinare.</p>
+                        <div class="accommodation-meta">
+                            <span><i class="fas fa-star"></i> 4.7</span>
+                            <span><i class="fas fa-euro-sign"></i> Od 35€</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="accommodation-card" onclick="showDetail('accommodation', 'camp')">
+                    <div class="accommodation-image" style="background-image: url('images/camp.jpg')"></div>
+                    <div class="accommodation-info">
+                        <h3>Kamp "Duvno"</h3>
+                        <p>Kamp na otvorenom sa svim sadržajima za ljubitelje kampovanja.</p>
+                        <div class="accommodation-meta">
+                            <span><i class="fas fa-star"></i> 4.4</span>
+                            <span><i class="fas fa-euro-sign"></i> Od 20€</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- EVENTS PAGE -->
+    <div class="page-section" id="events-page">
+        <section class="events" id="events">
+            <div class="section-title">
+                <h2>Događaji i manifestacije</h2>
+                <p>Budite dio bogatog kulturnog života Tomislavgrada</p>
+            </div>
+            <div class="events-timeline">
+                <div class="event-item" onclick="showDetail('event', 'duvanjsko-ljeto')">
+                    <div class="event-date">
+                        <span class="event-day">15</span>
+                        <span class="event-month">Lip</span>
+                    </div>
+                    <div class="event-content">
+                        <h3>Duvanjsko ljeto</h3>
+                        <p class="event-location"><i class="fas fa-map-marker-alt"></i> Gradski trg, Tomislavgrad</p>
+                        <p>Godišnji kulturno-zabavni festival sa koncertima tradicionalne i moderne glazbe.</p>
+                    </div>
+                </div>
+                <div class="event-item" onclick="showDetail('event', 'planinarski-maraton')">
+                    <div class="event-date">
+                        <span class="event-day">08</span>
+                        <span class="event-month">Kol</span>
+                    </div>
+                    <div class="event-content">
+                        <h3>Planinarski maraton Vran</h3>
+                        <p class="event-location"><i class="fas fa-map-marker-alt"></i> Planina Vran</p>
+                        <p>Takmičenje planinara na najvišem vrhu regije sa predivnim pogledima.</p>
+                    </div>
+                </div>
+                <div class="event-item" onclick="showDetail('event', 'jesenski-sajam')">
+                    <div class="event-date">
+                        <span class="event-day">20</span>
+                        <span class="event-month">Ruj</span>
+                    </div>
+                    <div class="event-content">
+                        <h3>Jesenski sajam poljoprivrede</h3>
+                        <p class="event-location"><i class="fas fa-map-marker-alt"></i> Sajmište, Tomislavgrad</p>
+                        <p>Tradicionalni sajam poljoprivrednih proizvoda i lokalnih specijaliteta.</p>
+                    </div>
+                </div>
+                <div class="event-item" onclick="showDetail('event', 'bozicni-sajam')">
+                    <div class="event-date">
+                        <span class="event-day">05</span>
+                        <span class="event-month">Pro</span>
+                    </div>
+                    <div class="event-content">
+                        <h3>Božićni sajam</h3>
+                        <p class="event-location"><i class="fas fa-map-marker-alt"></i> Centar grada</p>
+                        <p>Magija božićnih praznika u Tomislavgradu sa tradicionalnim delicijama.</p>
+                    </div>
+                </div>
+                <div class="event-item" onclick="showDetail('event', 'zimska-skola')">
+                    <div class="event-date">
+                        <span class="event-day">15</span>
+                        <span class="event-month">Sij</span>
+                    </div>
+                    <div class="event-content">
+                        <h3>Zimska škola planinarenja</h3>
+                        <p class="event-location"><i class="fas fa-map-marker-alt"></i> Planina Vran</p>
+                        <p>Edukativni program za ljubitelje zimskih sportova i planinarenja.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- GALLERY PAGE -->
+    <div class="page-section" id="gallery-page">
+        <section id="gallery">
+            <div class="section-title">
+                <h2>Galerija</h2>
+                <p>Pogledajte ljepotu Tomislavgrada kroz objektiv</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item" style="background-image: url('images/galerija1.jpg')" onclick="openLightbox(0)"></div>
+                <div class="gallery-item" style="background-image: url('images/galerija2.jpg')" onclick="openLightbox(1)"></div>
+                <div class="gallery-item" style="background-image: url('images/galerija3.jpg')" onclick="openLightbox(2)"></div>
+                <div class="gallery-item" style="background-image: url('images/galerija4.jpg')" onclick="openLightbox(3)"></div>
+                <div class="gallery-item" style="background-image: url('images/galerija5.jpg')" onclick="openLightbox(4)"></div>
+                <div class="gallery-item" style="background-image: url('images/galerija6.jpg')" onclick="openLightbox(5)"></div>
+                <div class="gallery-item" style="background-image: url('images/galerija7.jpg')" onclick="openLightbox(6)"></div>
+                <div class="gallery-item" style="background-image: url('images/galerija8.jpg')" onclick="openLightbox(7)"></div>
+                <div class="gallery-item" style="background-image: url('images/galerija9.jpg')" onclick="openLightbox(8)"></div>
+                <div class="gallery-item" style="background-image: url('images/galerija10.jpg')" onclick="openLightbox(9)"></div>
+                <div class="gallery-item" style="background-image: url('images/galerija11.jpg')" onclick="openLightbox(10)"></div>
+                <div class="gallery-item" style="background-image: url('images/galerija12.jpg')" onclick="openLightbox(11)"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div class="page-section" id="contact-page">
+        <section id="contact">
+            <div class="section-title">
+                <h2>Kontakt</h2>
+                <p>Stupite u kontakt s Turističkom zajednicom</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Informacije</h3>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Adresa</h4>
+                                <p>Trg Kralja Tomislava 12<br>80240 Tomislavgrad, BiH</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Telefon</h4>
+                                <p>+387 34 701 000</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Email</h4>
+                                <p>info@tz-tomislavgrad.ba</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Radno vrijeme</h4>
+                                <p>Pon - Pet: 08:00 - 16:00<br>Subota: 09:00 - 13:00</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Pošaljite poruku</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Ime i prezime</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email adresa</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Predmet</label>
+                            <input type="text" id="subject" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Poruka</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Pošalji poruku</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d45708.37194549758!2d17.194481!3d43.710155!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x134c27aa3d8db0e7%3A0x5f46B5B21B648D8B!2sTomislavgrad!5e0!3m2!1shr!2sba!4v1690000000000!5m2!1shr!2sba" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </section>
+    </div>
+
+    <!-- DETAIL PAGES -->
+
+    <!-- ATRAKCIJE DETAIL PAGES -->
+
+    <!-- DETAIL PAGE: DUVANJSKO POLJE -->
+    <div class="detail-page" id="detail-duvanjsko-polje">
+        <div class="detail-content">
+            <button class="back-button" onclick="showPage('highlights')">
+                <i class="fas fa-arrow-left"></i> Natrag na atrakcije
+            </button>
+            
+            <div class="detail-header">
+                <h1>Duvanjsko polje</h1>
+                <p>Prostrano krško polje u srcu Hercegovine</p>
+            </div>
+
+            <div class="detail-image" style="background-image: url('images/duvanjsko-polje.jpg')"></div>
+
+            <div class="detail-info">
+                <div class="detail-main">
+                    <h2>O Duvanjskom polju</h2>
+                    <p>Duvanjsko polje, jedno od najvećih krških polja u Bosni i Hercegovini, proteže se na 22 km u dužinu i 6 km u širinu. Smješteno na nadmorskoj visini od 860 metara, polje je okruženo impozantnim planinama Vran, Radušom i Bitovnjom.</p>
+                    
+                    <p>Zbog svoje jedinstvene geološke strukture, polje je sezonski poplavljeno, stvarajući prekrasan prizor koji se mijenja kroz godišnja doba. Proljeće donosi bujne livade cvijeća, ljeto zelene pašnjake, a zima magični ledeni pokrivač.</p>
+
+                    <h3>Prirodne karakteristike</h3>
+                    <p>Polje je krškog porijekla s brojnim ponorima i vruljama. Najpoznatiji izvori su Vrioštica i Ričina, čije vode opskrbljuju cijelu regiju. Flora i fauna su izuzetno bogate - od rijetkih biljnih vrsta do brojnih ptica selica koje koriste polje kao stanište.</p>
+
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-ruler-combined"></i>
+                            <h4>Površina</h4>
+                            <p>12,000 hektara</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-mountain"></i>
+                            <h4>Nadmorska visina</h4>
+                            <p>860 metara</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-hiking"></i>
+                            <h4>Aktivnosti</h4>
+                            <p>Šetnje, biciklizam, birdwatching</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-sidebar">
+                    <div class="info-item">
+                        <h4><i class="fas fa-info-circle"></i> Osnovne informacije</h4>
+                        <p><strong>Lokacija:</strong> Tomislavgrad</p>
+                        <p><strong>Tip:</strong> Krško polje</p>
+                        <p><strong>Dužina:</strong> 22 km</p>
+                        <p><strong>Širina:</strong> 6 km</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-calendar-alt"></i> Najbolje vrijeme za posjetu</h4>
+                        <p><strong>Proljeće:</strong> Cvjetanje livada</p>
+                        <p><strong>Ljeto:</strong> Zeleni pašnjaci</p>
+                        <p><strong>Jesen:</strong> Žetveni prizori</p>
+                        <p><strong>Zima:</strong> Ledeni pejzaži</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-map-marked-alt"></i> Lokacija</h4>
+                        <p>Polje se nalazi u neposrednoj blizini Tomislavgrada, lako dostupno autom ili pješice iz centra grada.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DETAIL PAGE: PLANINA VRAN -->
+    <div class="detail-page" id="detail-planina-vran">
+        <div class="detail-content">
+            <button class="back-button" onclick="showPage('highlights')">
+                <i class="fas fa-arrow-left"></i> Natrag na atrakcije
+            </button>
+            
+            <div class="detail-header">
+                <h1>Planina Vran</h1>
+                <p>Najviši vrh Hercegovine s prekrasnim pogledom</p>
+            </div>
+
+            <div class="detail-image" style="background-image: url('images/planina-vran.jpg')"></div>
+
+            <div class="detail-info">
+                <div class="detail-main">
+                    <h2>O planini Vran</h2>
+                    <p>Planina Vran, sa svojim najvišim vrhom od 2074 metra, predstavlja jednu od najimpresivnijih planina u Hercegovini. Njen masiv se proteže kroz nekoliko općina, nudeći neverovatne prizore i bogatu prirodnu baštinu.</p>
+                    
+                    <p>Planina je poznata po svojoj raznolikoj flori i fauni, uključujući endemske vrste koje se mogu naći samo na ovim visinama. Staze za planinarenje vode kroz bujne šume, preko planinskih livada do samog vrha.</p>
+
+                    <h3>Planinarenje i aktivnosti</h3>
+                    <p>Vran nudi staze za sve nivoe planinara - od laganih šetnji do zahtjevnih uspona. Najpopularnija ruta vodi od sela Mandino Selo do vrha, sa predivnim pogledom na Duvanjsko polje i okolne planine.</p>
+
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-mountain"></i>
+                            <h4>Najviši vrh</h4>
+                            <p>2074 metara</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-route"></i>
+                            <h4>Planinarske staze</h4>
+                            <p>5 označenih staza</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-snowflake"></i>
+                            <h4>Zimske aktivnosti</h4>
+                            <p>Skijanje, snoubord</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-sidebar">
+                    <div class="info-item">
+                        <h4><i class="fas fa-info-circle"></i> Osnovne informacije</h4>
+                        <p><strong>Visina:</strong> 2074 m</p>
+                        <p><strong>Težina staze:</strong> Srednje teška</p>
+                        <p><strong>Vrijeme uspona:</strong> 4-6 sati</p>
+                        <p><strong>Najbolji period:</strong> Lipanj - Rujan</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-hiking"></i> Preporučena oprema</h4>
+                        <p>Planinarske cipele</p>
+                        <p>Torba s vodom i hranom</p>
+                        <p>Odjeća po vremenu</p>
+                        <p>Mapa i kompas</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Sigurnosne napomene</h4>
+                        <p>Planinarite samo u grupi</p>
+                        <p>Pratite vremensku prognozu</p>
+                        <p>Poštujte prirodu</p>
+                        <p>Najavite plan putovanja</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DETAIL PAGE: POVIJESNA JEZGRА -->
+    <div class="detail-page" id="detail-crkva-tomislavgrad">
+        <div class="detail-content">
+            <button class="back-button" onclick="showPage('highlights')">
+                <i class="fas fa-arrow-left"></i> Natrag na atrakcije
+            </button>
+            
+            <div class="detail-header">
+                <h1>Povijesna jezgra Tomislavgrada</h1>
+                <p>Očuvano kulturno nasljeđe stoljeća</p>
+            </div>
+
+            <div class="detail-image" style="background-image: url('images/crkva-tomislavgrad.jpg')"></div>
+
+            <div class="detail-info">
+                <div class="detail-main">
+                    <h2>O povijesnoj jezgri</h2>
+                    <p>Povijesna jezgra Tomislavgrada predstavlja jedinstven spoj različitih arhitektonskih stilova koji svjedoče o bogatoj historiji ovog kraja. Od osmanske arhitekture do austrougarskog utjecaja, svaka zgrada ima svoju priču.</p>
+                    
+                    <p>Centar grada karakteriziraju kamene ulice, tradicionalne kuće i impozantna crkva Uznesenja Blažene Djevice Marije koja dominira panoramom.</p>
+
+                    <h3>Znamenitosti</h3>
+                    <p>U povijesnoj jezgri možete pronaći brojne zanimljivosti kao što su Stara čaršija, Tradicionalne zanatske radnje, Spomenik kralju Tomislavu i brojne kamene kuće koje datiraju iz 19. stoljeća.</p>
+
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-church"></i>
+                            <h4>Crkva Uznesenja</h4>
+                            <p>Glavna gradska znamenitost</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-monument"></i>
+                            <h4>Spomenik kralju</h4>
+                            <p>Spomenik kralju Tomislavu</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-history"></i>
+                            <h4>Stara čaršija</h4>
+                            <p>Tradicionalna trgovačka zona</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-sidebar">
+                    <div class="info-item">
+                        <h4><i class="fas fa-info-circle"></i> Osnovne informacije</h4>
+                        <p><strong>Lokacija:</strong> Centar grada</p>
+                        <p><strong>Tip:</strong> Kulturno nasljeđe</p>
+                        <p><strong>Period:</strong> 19-20 stoljeće</p>
+                        <p><strong>Status:</strong> Zaštićeno područje</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-clock"></i> Vrijeme posjete</h4>
+                        <p><strong>Obilazak:</strong> 1-2 sata</p>
+                        <p><strong>Vodič:</strong> Dostupan</p>
+                        <p><strong>Ulaz:</strong> Besplatan</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-map-marked-alt"></i> Ture i aktivnosti</h4>
+                        <p>Šetnje s vodičem</p>
+                        <p>Fotografiranje</p>
+                        <p>Posjet zanatskim radnjama</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DETAIL PAGE: PLANINA RADUŠA -->
+    <div class="detail-page" id="detail-planina-radusa">
+        <div class="detail-content">
+            <button class="back-button" onclick="showPage('highlights')">
+                <i class="fas fa-arrow-left"></i> Natrag na atrakcije
+            </button>
+            
+            <div class="detail-header">
+                <h1>Planina Raduša</h1>
+                <p>Prekrasna planina sa bogatim šumama</p>
+            </div>
+
+            <div class="detail-image" style="background-image: url('images/planina-radusa.jpg')"></div>
+
+            <div class="detail-info">
+                <div class="detail-main">
+                    <h2>O planini Raduša</h2>
+                    <p>Planina Raduša, visoka 1967 metara, predstavlja jednu od najljepših planina u Hercegovini. Poznata je po bujnim šumama, čistim planinskim potocima i prekrasnim vidikovcima na Duvanjsko polje.</p>
+                    
+                    <p>Planina je idealna za sve ljubitelje prirode - od rekreativaca do iskusnih planinara. Šume Raduše su dom brojnim životinjskim vrstama, uključujući medvjede, vukove i razne vrste ptica.</p>
+
+                    <h3>Planinarenje i aktivnosti</h3>
+                    <p>Raduša nudi raznovrsne staze koje prolaze kroz bukovе i četinjače. Najpopularnija staza vodi do vrha Veliki Vran, sa kojeg se pruža predivan pogled na cijelu regiju.</p>
+
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-mountain"></i>
+                            <h4>Najviši vrh</h4>
+                            <p>1967 metara</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-tree"></i>
+                            <h4>Šume</h4>
+                            <p>Bukove i četinarske</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-camera"></i>
+                            <h4>Fotografija</h4>
+                            <p>Izvrsni pejzaži</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-sidebar">
+                    <div class="info-item">
+                        <h4><i class="fas fa-info-circle"></i> Osnovne informacije</h4>
+                        <p><strong>Visina:</strong> 1967 m</p>
+                        <p><strong>Težina staze:</strong> Lagana do srednja</p>
+                        <p><strong>Vrijeme uspona:</strong> 3-5 sati</p>
+                        <p><strong>Najbolji period:</strong> Svibanj - Listopad</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-hiking"></i> Staze</h4>
+                        <p>5 označenih staza</p>
+                        <p>Različite težine</p>
+                        <p>Vodiči dostupni</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-campground"></i> Kampiranje</h4>
+                        <p>Dozvoljeno na određenim mjestima</p>
+                        <p>Poštujte prirodu</p>
+                        <p>Nema vatre izvan određenih zona</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DETAIL PAGE: PRIRODNI IZVORI -->
+    <div class="detail-page" id="detail-izvori">
+        <div class="detail-content">
+            <button class="back-button" onclick="showPage('highlights')">
+                <i class="fas fa-arrow-left"></i> Natrag na atrakcije
+            </button>
+            
+            <div class="detail-header">
+                <h1>Prirodni izvori</h1>
+                <p>Kristalno čisti izvori planinskih voda</p>
+            </div>
+
+            <div class="detail-image" style="background-image: url('images/izvori.jpg')"></div>
+
+            <div class="detail-info">
+                <div class="detail-main">
+                    <h2>O prirodnim izvorima</h2>
+                    <p>Tomislavgrad i okolina bogati su brojnim prirodnim izvorima koji izviru iz planina Vran i Raduše. Ove kristalno čiste vode opskrbljuju cijelu regiju i predstavljaju pravo prirodno blago.</p>
+                    
+                    <p>Najpoznatiji izvori su Vrioštica, Ričina i Mlinski potok, čije se vode koriste i za piće i za navodnjavanje poljoprivrednih površina.</p>
+
+                    <h3>Karakteristike voda</h3>
+                    <p>Planinske vode izvora karakterizira izuzetna čistoća i bogatstvo minerala. Temperature vode su niske cijele godine, što ih čini osvježavajućim za piće toplih ljetnih dana.</p>
+
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-tint"></i>
+                            <h4>Kvaliteta vode</h4>
+                            <p>Izuzetno čista</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-temperature-low"></i>
+                            <h4>Temperature</h4>
+                            <p>7-10°C cijele godine</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-wine-bottle"></i>
+                            <h4>Minerali</h4>
+                            <p>Bogata mineralima</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-sidebar">
+                    <div class="info-item">
+                        <h4><i class="fas fa-info-circle"></i> Glavni izvori</h4>
+                        <p><strong>Vrioštica:</strong> Najveći izvor</p>
+                        <p><strong>Ričina:</strong> Srednji protok</p>
+                        <p><strong>Mlinski potok:</strong> Povijesni značaj</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-map-marked-alt"></i> Lokacije</h4>
+                        <p>U podnožju planina</p>
+                        <p>Lako dostupni</p>
+                        <p>Označene staze</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Sigurnost</h4>
+                        <p>Voda je pogodna za piće</p>
+                        <p>Pažljivo se kretati</p>
+                        <p>Poštovati prirodu</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DETAIL PAGE: ETNO SELO -->
+    <div class="detail-page" id="detail-etno-selo">
+        <div class="detail-content">
+            <button class="back-button" onclick="showPage('highlights')">
+                <i class="fas fa-arrow-left"></i> Natrag na atrakcije
+            </button>
+            
+            <div class="detail-header">
+                <h1>Etno selo</h1>
+                <p>Živi muzej tradicije i zanata</p>
+            </div>
+
+            <div class="detail-image" style="background-image: url('images/etno-selo.jpg')"></div>
+
+            <div class="detail-info">
+                <div class="detail-main">
+                    <h2>O etno selu</h2>
+                    <p>Etno selo u Tomislavgradu predstavlja autentično iskustvo života na selu kakav je bio prije više decenija. Ovo je mjesto gdje se očuva tradicija, zanati i način života starih vremena.</p>
+                    
+                    <p>Posjetioci mogu vidjeti kako su živjele generacije prije nas, isprobati tradicionalne zanate i okusiti autentičnu hercegovačku kuhinju.</p>
+
+                    <h3>Ponuda i aktivnosti</h3>
+                    <p>Etno selo nudi raznovrsne aktivnosti uključujući radionice tradicionalnih zanata, pripremu tradicionalnih jela, jahanje konja i edukativne programe za djecu i odrasle.</p>
+
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-hammer"></i>
+                            <h4>Zanati</h4>
+                            <p>Tkalaštvo, lončarstvo</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-utensils"></i>
+                            <h4>Gastronomija</h4>
+                            <p>Tradicionalna jela</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-horse"></i>
+                            <h4>Aktivnosti</h4>
+                            <p>Jahanje, radionice</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-sidebar">
+                    <div class="info-item">
+                        <h4><i class="fas fa-info-circle"></i> Informacije</h4>
+                        <p><strong>Radno vrijeme:</strong> 09:00-18:00</p>
+                        <p><strong>Ulaznica:</strong> 5€ odrasli, 3€ djeca</p>
+                        <p><strong>Vodiči:</strong> Dostupni</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-calendar-alt"></i> Radionice</h4>
+                        <p>Tkalaštvo: Subota</p>
+                        <p>Lončarstvo: Nedjelja</p>
+                        <p>Kuhinja: Po dogovoru</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-map-marked-alt"></i> Lokacija</h4>
+                        <p>5km od centra grada</p>
+                        <p>Besplatan parking</p>
+                        <p>Restoran na licu mjesta</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SADA SMIJEŠTAJ DETAIL PAGES -->
+
+    <!-- DETAIL PAGE: HOTEL TOMISLAV -->
+    <div class="detail-page" id="detail-hotel-tomislav">
+        <div class="detail-content">
+            <button class="back-button" onclick="showPage('accommodation')">
+                <i class="fas fa-arrow-left"></i> Natrag na smještaj
+            </button>
+            
+            <div class="detail-header">
+                <h1>Hotel Tomislav</h1>
+                <p>Luksuzni smještaj u srcu Tomislavgrada</p>
+            </div>
+
+            <div class="detail-image" style="background-image: url('images/hotel-tomislav.jpg')"></div>
+
+            <div class="detail-info">
+                <div class="detail-main">
+                    <h2>O hotelu</h2>
+                    <p>Hotel Tomislav predstavlja vrhunski smještajni objekt u samom centru Tomislavgrada. Sa svojom modernom arhitekturom koja se savršeno uklapa u okolinu, hotel nudi gostima nezaboravno iskustvo boravka uz vrhunsku uslugu.</p>
+                    
+                    <p>Smješten na samo nekoliko koraka od glavnog gradskog trga, hotel je idealna baza za istraživanje Tomislavgrada i okolnih prirodnih ljepota.</p>
+
+                    <h3>Sadržaji i usluge</h3>
+                    <p>Hotel posjeduje potpuno opremljen wellness centar sa bazenom, saunom i fitnes centrom. Restoran hotela nudi autentične hercegovačke specijalitete pripremljene od lokalnih sastojaka.</p>
+
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-bed"></i>
+                            <h4>Sobe</h4>
+                            <p>42 luksuzne sobe</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-utensils"></i>
+                            <h4>Restoran</h4>
+                            <p>Lokalna kuhinja</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-swimming-pool"></i>
+                            <h4>Wellness</h4>
+                            <p>Bazen & spa</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-sidebar">
+                    <div class="info-item">
+                        <h4><i class="fas fa-info-circle"></i> Informacije</h4>
+                        <p><strong>Kategorija:</strong> 4* hotel</p>
+                        <p><strong>Adresa:</strong> Trg Kralja Tomislava 15</p>
+                        <p><strong>Telefon:</strong> +387 34 123 456</p>
+                        <p><strong>Email:</strong> info@hotel-tomislav.ba</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-euro-sign"></i> Cijene</h4>
+                        <p><strong>Standard soba:</strong> Od 70€</p>
+                        <p><strong>Deluxe soba:</strong> Od 100€</p>
+                        <p><strong>Apartman:</strong> Od 150€</p>
+                        <p><strong>Doručak uključen</strong></p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-wifi"></i> Usluge</h4>
+                        <p>✓ Besplatan WiFi</p>
+                        <p>✓ Parking</p>
+                        <p>✓ Room service</p>
+                        <p>✓ Konferencijske dvorane</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DETAIL PAGE: SEOSKI TURIZAM -->
+    <div class="detail-page" id="detail-seoski-turizam">
+        <div class="detail-content">
+            <button class="back-button" onclick="showPage('accommodation')">
+                <i class="fas fa-arrow-left"></i> Natrag na smještaj
+            </button>
+            
+            <div class="detail-header">
+                <h1>Seosko domaćinstvo "Duvanjsko"</h1>
+                <p>Autentično iskustvo života na selu</p>
+            </div>
+
+            <div class="detail-image" style="background-image: url('images/seoski-turizam.jpg')"></div>
+
+            <div class="detail-info">
+                <div class="detail-main">
+                    <h2>O domaćinstvu</h2>
+                    <p>Seosko domaćinstvo "Duvanjsko" nudi autentično iskustvo života na hercegovačkom selu. Obitelj koja vodi domaćinstvo živi ovdje generacijama i sa ponosom dijeli svoju tradiciju i način života s posjetiteljima.</p>
+                    
+                    <p>Gosti mogu sudjelovati u svakodnevnim aktivnostima, učiti o tradicionalnim zanatima i uživati u domaćoj hrani pripremljenoj od vlastitih proizvoda.</p>
+
+                    <h3>Iskustvo boravka</h3>
+                    <p>Boravak u seoskom domaćinstvu uključuje uključivanje u život obitelji, pomoć u poljoprivrednim aktivnostima, pripremu tradicionalnih jela i upoznavanje sa lokalnim običajima.</p>
+
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-home"></i>
+                            <h4>Smještaj</h4>
+                            <p>Tradicionalne sobe</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-utensils"></i>
+                            <h4>Hrana</h4>
+                            <p>Domaća kuhinja</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-tractor"></i>
+                            <h4>Aktivnosti</h4>
+                            <p>Poljoprivreda</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-sidebar">
+                    <div class="info-item">
+                        <h4><i class="fas fa-info-circle"></i> Informacije</h4>
+                        <p><strong>Kapacitet:</strong> 8 gostiju</p>
+                        <p><strong>Sobe:</strong> 4 dvokrevetne</p>
+                        <p><strong>Kupatila:</strong> Zajednička</p>
+                        <p><strong>Doručak uključen</strong></p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-euro-sign"></i> Cijene</h4>
+                        <p><strong>Noćenje:</strong> 40€ po osobi</p>
+                        <p><strong>Polupansion:</strong> +15€</p>
+                        <p><strong>Puni pansion:</strong> +25€</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-star"></i> Dodatne usluge</h4>
+                        <p>Vožnja konjima</p>
+                        <p>Radionice zanata</p>
+                        <p>Voćnjak i povrtnjak</p>
+                        <p>Domaci proizvodi</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DETAIL PAGE: APARTMANI VRAN -->
+    <div class="detail-page" id="detail-apartmani-vran">
+        <div class="detail-content">
+            <button class="back-button" onclick="showPage('accommodation')">
+                <i class="fas fa-arrow-left"></i> Natrag na smještaj
+            </button>
+            
+            <div class="detail-header">
+                <h1>Apartmani "Vran"</h1>
+                <p>Udobni apartmani sa pogledom na planinu</p>
+            </div>
+
+            <div class="detail-image" style="background-image: url('images/apartmani-vran.jpg')"></div>
+
+            <div class="detail-info">
+                <div class="detail-main">
+                    <h2>O apartmanima</h2>
+                    <p>Apartmani "Vran" nude savremeni i udoban smještaj sa prekrasnim pogledom na planinu Vran. Idealni su za obitelji, parove i samostalne putnike koji traže miran odmor u prirodi.</p>
+                    
+                    <p>Smješteni na obroncima planine, apartmani pružaju direktan pristup planinarskim stazama i istovremeno su samo nekoliko minuta vožnje od centra grada.</p>
+
+                    <h3>Sadržaji apartmana</h3>
+                    <p>Svaki apartman je potpuno opremljen sa modernom kuhinjom, prostorom za dnevni boravak, privatnim kupatilom i balkonom sa prekrasnim pogledom. Apartmani su klimatizirani i opremljeni besplatnim WiFi-om.</p>
+
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-home"></i>
+                            <h4>Apartmani</h4>
+                            <p>4 moderna apartmana</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-mountain"></i>
+                            <h4>Lokacija</h4>
+                            <p>Pogled na planinu</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-wifi"></i>
+                            <h4>Usluge</h4>
+                            <p>Besplatan WiFi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-sidebar">
+                    <div class="info-item">
+                        <h4><i class="fas fa-info-circle"></i> Informacije</h4>
+                        <p><strong>Apartmani:</strong> 4 jedinice</p>
+                        <p><strong>Kapacitet:</strong> 2-4 osobe</p>
+                        <p><strong>Check-in:</strong> 14:00</p>
+                        <p><strong>Check-out:</strong> 11:00</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-euro-sign"></i> Cijene</h4>
+                        <p><strong>Studio (2 osobe):</strong> 50€</p>
+                        <p><strong>Apartman (4 osobe):</strong> 80€</p>
+                        <p><strong>Duži boravak:</strong> -10%</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-utensils"></i> Kuhinja</h4>
+                        <p>Potpuno opremljena</p>
+                        <p>Baza za doručak</p>
+                        <p>Supermarket u blizini</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DETAIL PAGE: VILA MIR -->
+    <div class="detail-page" id="detail-vila-mir">
+        <div class="detail-content">
+            <button class="back-button" onclick="showPage('accommodation')">
+                <i class="fas fa-arrow-left"></i> Natrag na smještaj
+            </button>
+            
+            <div class="detail-header">
+                <h1>Vila "Mir"</h1>
+                <p>Luksuzna vila sa bazenom za posebne trenutke</p>
+            </div>
+
+            <div class="detail-image" style="background-image: url('images/vila-mir.jpg')"></div>
+
+            <div class="detail-info">
+                <div class="detail-main">
+                    <h2>O vili</h2>
+                    <p>Vila "Mir" predstavlja vrhunski luksuzni smještaj savršen za porodična okupljanja, romantične bijege ili poslovne sastanke. Vila se nalazi u mirnom dijelu Tomislavgrada, okružena prekrasnim vrtom.</p>
+                    
+                    <p>Sa privatnim bazenom, saunom i potpuno opremljenom modernom kuhinjom, vila nudi sve što je potrebno za nezaboravan boravak.</p>
+
+                    <h3>Ekskluzivni sadržaji</h3>
+                    <p>Vila posjeduje privatni bazen sa potpomognutim grijanjem, vanjsku kuhinju sa roštiljem, saunu i prostranu dnevnu sobu sa kaminom. Idealna za proslave i posebne prilike.</p>
+
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-swimming-pool"></i>
+                            <h4>Bazen</h4>
+                            <p>Privatni grijani bazen</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-hot-tub"></i>
+                            <h4>Wellness</h4>
+                            <p>Sauna i jacuzzi</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-utensils"></i>
+                            <h4>Kuhinja</h4>
+                            <p>Profesionalna oprema</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-sidebar">
+                    <div class="info-item">
+                        <h4><i class="fas fa-info-circle"></i> Informacije</h4>
+                        <p><strong>Kapacitet:</strong> Do 8 osoba</p>
+                        <p><strong>Sobe:</strong> 4 spavaće sobe</p>
+                        <p><strong>Kupatila:</strong> 3 kupatila</p>
+                        <p><strong>Površina:</strong> 200m²</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-euro-sign"></i> Cijene</h4>
+                        <p><strong>Noćenje (do 8):</strong> 120€</p>
+                        <p><strong>Vikend (2 noći):</strong> 220€</p>
+                        <p><strong>Tjedan (7 noći):</strong> 750€</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-star"></i> Luksuzni sadržaji</h4>
+                        <p>Privatni bazen</p>
+                        <p>Sauna i jacuzzi</p>
+                        <p>Vanjska kuhinja</p>
+                        <p>Parking za 3 automobila</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DETAIL PAGE: GUEST HOUSE -->
+    <div class="detail-page" id="detail-guesthouse">
+        <div class="detail-content">
+            <button class="back-button" onclick="showPage('accommodation')">
+                <i class="fas fa-arrow-left"></i> Natrag na smještaj
+            </button>
+            
+            <div class="detail-header">
+                <h1>Guest House "Planina"</h1>
+                <p>Ugodan smještaj za planinare i avanturiste</p>
+            </div>
+
+            <div class="detail-image" style="background-image: url('images/guesthouse.jpg')"></div>
+
+            <div class="detail-info">
+                <div class="detail-main">
+                    <h2>O guest houseu</h2>
+                    <p>Guest House "Planina" nalazi se na samom početku planinarskih staza ka planini Vran, što ga čini idealnom bazom za sve ljubitelje planinarenja i prirodnih avantura.</p>
+                    
+                    <p>Domacini su iskusni planinari koji rado dijele svoje znanje o stazama, vremenskim prilikama i najljepšim lokacijama za fotografiranje.</p>
+
+                    <h3>Usluge za planinare</h3>
+                    <p>Guest house nudi specijalizirane usluge za planinare uključujući sušenje opreme, pakiranje ručkova, informacije o stazama i mogućnost organizacije vodiča.</p>
+
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-hiking"></i>
+                            <h4>Planinarenje</h4>
+                            <p>Baza za planinare</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-map"></i>
+                            <h4>Vodiči</h4>
+                            <p>Informacije o stazama</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-shoe-prints"></i>
+                            <h4>Oprema</h4>
+                            <p>Sušenje opreme</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-sidebar">
+                    <div class="info-item">
+                        <h4><i class="fas fa-info-circle"></i> Informacije</h4>
+                        <p><strong>Sobe:</strong> 6 dvokrevetnih</p>
+                        <p><strong>Kupatila:</strong> Zajednička</p>
+                        <p><strong>Doručak:</strong> Uključen</p>
+                        <p><strong>WiFi:</strong> Besplatan</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-euro-sign"></i> Cijene</h4>
+                        <p><strong>Noćenje s doručkom:</strong> 35€</p>
+                        <p><strong>Planinarski paket:</strong> 30€</p>
+                        <p><strong>Vodič (po danu):</strong> 50€</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-hiking"></i> Planinarske usluge</h4>
+                        <p>Informacije o stazama</p>
+                        <p>Pakiranje ručkova</p>
+                        <p>Sušenje opreme</p>
+                        <p>Organizacija vodiča</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DETAIL PAGE: KAMP -->
+    <div class="detail-page" id="detail-camp">
+        <div class="detail-content">
+            <button class="back-button" onclick="showPage('accommodation')">
+                <i class="fas fa-arrow-left"></i> Natrag na smještaj
+            </button>
+            
+            <div class="detail-header">
+                <h1>Kamp "Duvno"</h1>
+                <p>Kampovanje u srcu prirode</p>
+            </div>
+
+            <div class="detail-image" style="background-image: url('images/camp.jpg')"></div>
+
+            <div class="detail-info">
+                <div class="detail-main">
+                    <h2>O kampu</h2>
+                    <p>Kamp "Duvno" nalazi se na obali rijeke u prekrasnom prirodnom okruženju, savršen za sve ljubitelje kampovanja i život na otvorenom. Kamp nudi sve potrebne sadržaje za ugodan boravak u prirodi.</p>
+                    
+                    <p>Sa organiziranim kamp mjestima, čistom sanitarnom zgradom i prostorom za roštilj, kamp je idealan za obitelji, grupe prijatelja i samostalne avanturiste.</p>
+
+                    <h3>Kamp sadržaji</h3>
+                    <p>Kamp posjeduje organizirana kamp mjesta sa električnom energijom, modernu sanitarnu zgradu sa toplom vodom, prostor za roštilj, dječje igralište i iznajmljivanje kamp opreme.</p>
+
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-campground"></i>
+                            <h4>Kamp mjesta</h4>
+                            <p>30 organiziranih mjesta</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-shower"></i>
+                            <h4>Sanitarni čvor</h4>
+                            <p>Topla voda 24/7</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-fire"></i>
+                            <h4>Roštilj</h4>
+                            <p>Zajednički prostor</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-sidebar">
+                    <div class="info-item">
+                        <h4><i class="fas fa-info-circle"></i> Informacije</h4>
+                        <p><strong>Kamp mjesta:</strong> 30 mjesta</p>
+                        <p><strong>Automobili:</strong> Dozvoljeni</p>
+                        <p><strong>Kućni ljubimci:</strong> Dozvoljeni</p>
+                        <p><strong>Sezona:</strong> Travanj - Listopad</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-euro-sign"></i> Cijene</h4>
+                        <p><strong>Kamp mjesto (2 osobe):</strong> 20€</p>
+                        <p><strong>Dodatna osoba:</strong> +5€</p>
+                        <p><strong>Automobil:</strong> +3€</p>
+                        <p><strong>Šator (iznajmljivanje):</strong> 15€</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-utensils"></i> Sadržaji</h4>
+                        <p>Električna energija</p>
+                        <p>Topla voda</p>
+                        <p>Prostor za roštilj</p>
+                        <p>Dječje igralište</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SADA DOGAĐAJI DETAIL PAGES -->
+
+    <!-- DETAIL PAGE: DUVANJSKO LJETO -->
+    <div class="detail-page" id="detail-duvanjsko-ljeto">
+        <div class="detail-content">
+            <button class="back-button" onclick="showPage('events')">
+                <i class="fas fa-arrow-left"></i> Natrag na događaje
+            </button>
+            
+            <div class="detail-header">
+                <h1>Duvanjsko ljeto</h1>
+                <p>Godišnji kulturno-zabavni festival</p>
+            </div>
+
+            <div class="detail-image" style="background-image: url('images/duvanjsko-ljeto.jpg')"></div>
+
+            <div class="detail-info">
+                <div class="detail-main">
+                    <h2>O festivalu</h2>
+                    <p>Duvanjsko ljeto je najveći kulturno-zabavni festival u Tomislavgradu koji se održava svake godine u julu mjesecu. Festival okuplja lokalne i regionalne umjetnike, nudeći bogat program koji traje cijeli tjedan.</p>
+                    
+                    <p>Od koncerata tradicionalne i moderne glazbe do izložaba lokalnih umjetnika i degustacija tradicionalnih specijaliteta, Duvanjsko ljeto je pravo kulturno bogatstvo regije.</p>
+
+                    <h3>Program</h3>
+                    <p>Festival nudi raznovrstan program za sve uzraste. Glazbene večeri predstavljaju mix tradicionalne hercegovačke glazbe i modernih izvođača. Danjima se održavaju radionice za djecu, izložbe lokalnih zanatlija i kulinarski sajmovi.</p>
+
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-music"></i>
+                            <h4>Glazba</h4>
+                            <p>Koncerti svih žanrova</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-palette"></i>
+                            <h4>Umjetnost</h4>
+                            <p>Izložbe i radionice</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-utensils"></i>
+                            <h4>Gastronomija</h4>
+                            <p>Lokalni specijaliteti</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-sidebar">
+                    <div class="info-item">
+                        <h4><i class="fas fa-info-circle"></i> Informacije</h4>
+                        <p><strong>Datum:</strong> 15. - 22. Juli</p>
+                        <p><strong>Lokacija:</strong> Gradski trg</p>
+                        <p><strong>Ulaz:</strong> Besplatan</p>
+                        <p><strong>Organizator:</strong> Turistička zajednica</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-clock"></i> Radno vrijeme</h4>
+                        <p><strong>Izložbe:</strong> 10:00 - 18:00</p>
+                        <p><strong>Koncerti:</strong> 20:00 - 00:00</p>
+                        <p><strong>Sajam hrane:</strong> 12:00 - 22:00</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-map-marked-alt"></i> Lokacija</h4>
+                        <p>Glavni gradski trg Tomislavgrada, lako dostupno iz svih dijelova grada.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DETAIL PAGE: PLANINARSKI MARATON -->
+    <div class="detail-page" id="detail-planinarski-maraton">
+        <div class="detail-content">
+            <button class="back-button" onclick="showPage('events')">
+                <i class="fas fa-arrow-left"></i> Natrag na događaje
+            </button>
+            
+            <div class="detail-header">
+                <h1>Planinarski maraton Vran</h1>
+                <p>Najveće planinarsko takmičenje u regiji</p>
+            </div>
+
+            <div class="detail-image" style="background-image: url('images/planinarski-maraton.jpg')"></div>
+
+            <div class="detail-info">
+                <div class="detail-main">
+                    <h2>O maratonu</h2>
+                    <p>Planinarski maraton Vran je godišnje takmičenje koje okuplja planinare iz cijele regije. Maraton se održava na planini Vran i uključuje nekoliko kategorija različite težine.</p>
+                    
+                    <p>Takmičari se suočavaju sa izazovima planine Vran, uživajući u prekrasnim pejzažima i testirajući svoje planinarske vještine.</p>
+
+                    <h3>Kategorije</h3>
+                    <p>Maraton nudi tri kategorije: rekreativnu (10km), poluprofesionalnu (20km) i profesionalnu (30km). Svaka kategorija ima svoje specifičnosti i zahtjeve, prilagođene različitim nivolma planinara.</p>
+
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-route"></i>
+                            <h4>Staze</h4>
+                            <p>3 kategorije</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-trophy"></i>
+                            <h4>Nagrade</h4>
+                            <p>Za sve kategorije</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-users"></i>
+                            <h4>Učesnici</h4>
+                            <p>200+ planinara</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-sidebar">
+                    <div class="info-item">
+                        <h4><i class="fas fa-info-circle"></i> Informacije</h4>
+                        <p><strong>Datum:</strong> 8. Kolovoz</p>
+                        <p><strong>Start:</strong> 08:00</p>
+                        <p><strong>Prijava:</strong> 50€</p>
+                        <p><strong>Organizator:</strong> Planinarski savez</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-route"></i> Kategorije</h4>
+                        <p><strong>Rekreativna:</strong> 10km</p>
+                        <p><strong>Poluprofesionalna:</strong> 20km</p>
+                        <p><strong>Profesionalna:</strong> 30km</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-clipboard-list"></i> Uvjeti</h4>
+                        <p>Planinarska oprema</p>
+                        <p>Ljekarsko uvjerenje</p>
+                        <p>Iskustvo u planinarenju</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- OSTALE DETAIL STRANICE ZA DOGAĐAJE -->
+
+    <!-- DETAIL PAGE: JESENSKI SAJAM -->
+    <div class="detail-page" id="detail-jesenski-sajam">
+        <div class="detail-content">
+            <button class="back-button" onclick="showPage('events')">
+                <i class="fas fa-arrow-left"></i> Natrag na događaje
+            </button>
+            
+            <div class="detail-header">
+                <h1>Jesenski sajam poljoprivrede</h1>
+                <p>Tradicionalni sajam lokalnih proizvoda</p>
+            </div>
+
+            <div class="detail-image" style="background-image: url('images/jesenski-sajam.jpg')"></div>
+
+            <div class="detail-info">
+                <div class="detail-main">
+                    <h2>O sajmu</h2>
+                    <p>Jesenski sajam poljoprivrede je tradicionalni događaj koji okuplja poljoprivrednike iz cijele Hercegovine. Sajam predstavlja priliku za promociju lokalnih proizvoda i razmjenu iskustava.</p>
+                    
+                    <p>Posjetioci mogu kupiti sveže domaće proizvode, učestvovati u radionicama i uživati u bogatom kulturnom programu.</p>
+
+                    <h3>Izložbe i prodaja</h3>
+                    <p>Sajam nudi širok izbor lokalnih proizvoda uključujući sir, med, rakiju, suhomesnate proizvode, voće i povrće. Organiziraju se i takmičenja u tradicionalnim vještinama.</p>
+
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-shopping-basket"></i>
+                            <h4>Proizvodi</h4>
+                            <p>Lokalni specijaliteti</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-tractor"></i>
+                            <h4>Poljoprivreda</h4>
+                            <p>Stočarstvo i ratarstvo</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-award"></i>
+                            <h4>Takmičenja</h4>
+                            <p>Tradicionalne vještine</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-sidebar">
+                    <div class="info-item">
+                        <h4><i class="fas fa-info-circle"></i> Informacije</h4>
+                        <p><strong>Datum:</strong> 20. Rujan</p>
+                        <p><strong>Lokacija:</strong> Sajmište</p>
+                        <p><strong>Ulaz:</strong> Besplatan</p>
+                        <p><strong>Izlagači:</strong> 100+ štandova</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-clock"></i> Radno vrijeme</h4>
+                        <p><strong>Sajam:</strong> 08:00 - 20:00</p>
+                        <p><strong>Takmičenja:</strong> 10:00 - 16:00</p>
+                        <p><strong>Koncerti:</strong> 18:00 - 22:00</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-map-marked-alt"></i> Lokacija</h4>
+                        <p>Gradsko sajmište Tomislavgrad, parking dostupan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DETAIL PAGE: BOŽIĆNI SAJAM -->
+    <div class="detail-page" id="detail-bozicni-sajam">
+        <div class="detail-content">
+            <button class="back-button" onclick="showPage('events')">
+                <i class="fas fa-arrow-left"></i> Natrag na događaje
+            </button>
+            
+            <div class="detail-header">
+                <h1>Božićni sajam</h1>
+                <p>Magija božićnih praznika u Tomislavgradu</p>
+            </div>
+
+            <div class="detail-image" style="background-image: url('images/bozicni-sajam.jpg')"></div>
+
+            <div class="detail-info">
+                <div class="detail-main">
+                    <h2>O božićnom sajmu</h2>
+                    <p>Božićni sajam u Tomislavgradu stvara čarobnu atmosferu praznika sa ukrašenim ulicama, božićnim jelkama i tradicionalnim delicijama. Sajam je savršeno mjesto za uživanje u božićnom duhu.</p>
+                    
+                    <p>Posjetioci mogu kupiti ručno rađene božićne poklone, ukrase i tradicionalne poslastice, uživajući u bogatom kulturnom programu.</p>
+
+                    <h3>Božićna atmosfera</h3>
+                    <p>Sajam nudi autentično božićno iskustvo sa ukrašenim štandovima, klizanjalom na otvorenom, posjetom Djedu Mrazu i božićnim koncertima. Posebna pažnja posvećena je dječjem programu.</p>
+
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-tree"></i>
+                            <h4>Ukrasi</h4>
+                            <p>Ručno rađeni ukrasi</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-gift"></i>
+                            <h4>Pokloni</h4>
+                            <p>Autentični suveniri</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-candy-cane"></i>
+                            <h4>Poslastice</h4>
+                            <p>Tradicionalne delicije</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-sidebar">
+                    <div class="info-item">
+                        <h4><i class="fas fa-info-circle"></i> Informacije</h4>
+                        <p><strong>Period:</strong> 1. - 24. Prosinac</p>
+                        <p><strong>Lokacija:</strong> Centar grada</p>
+                        <p><strong>Ulaz:</strong> Besplatan</p>
+                        <p><strong>Radno vrijeme:</strong> 10:00-20:00</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-child"></i> Dječji program</h4>
+                        <p>Djed Mraz: 16:00-18:00</p>
+                        <p>Radionice: Subota 11:00</p>
+                        <p>Klizalište: 10:00-19:00</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-music"></i> Program</h4>
+                        <p>Božićni koncerti</p>
+                        <p>Koledarenje</p>
+                        <p>Vatromet: 24.12.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DETAIL PAGE: ZIMSKA ŠKOLA PLANINARENJA -->
+    <div class="detail-page" id="detail-zimska-skola">
+        <div class="detail-content">
+            <button class="back-button" onclick="showPage('events')">
+                <i class="fas fa-arrow-left"></i> Natrag na događaje
+            </button>
+            
+            <div class="detail-header">
+                <h1>Zimska škola planinarenja</h1>
+                <p>Edukativni program za zimsko planinarenje</p>
+            </div>
+
+            <div class="detail-image" style="background-image: url('images/zimska-skola.jpg')"></div>
+
+            <div class="detail-info">
+                <div class="detail-main">
+                    <h2>O zimskoj školi</h2>
+                    <p>Zimska škola planinarenja organizira se svake godine u januaru i nedišnji je program za sve ljubitelje zimskih sportova. Škola pruža edukaciju o sigurnom kretanju po snijegu i zimskim planinarskim tehnikama.</p>
+                    
+                    <p>Program vode iskusni alpinisti i planinarski vodiči koji dijele svoje znanje i iskustvo sa polaznicima.</p>
+
+                    <h3>Edukativni program</h3>
+                    <p>Škola uključuje teorijske i praktične sate o korištenju planinarske opreme u zimskim uslovima, tehnikama kretanja po snijegu, upotrebi čekića i krampona, te osnovama spašavanja u planini.</p>
+
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-snowflake"></i>
+                            <h4>Zimske tehnike</h4>
+                            <p>Kretanje po snijegu</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-hiking"></i>
+                            <h4>Oprema</h4>
+                            <p>Čekić i kramponi</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-first-aid"></i>
+                            <h4>Sigurnost</h4>
+                            <p>SPP tehnike</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-sidebar">
+                    <div class="info-item">
+                        <h4><i class="fas fa-info-circle"></i> Informacije</h4>
+                        <p><strong>Datum:</strong> 15. Siječanj</p>
+                        <p><strong>Trajanje:</strong> 2 dana</p>
+                        <p><strong>Cijena:</strong> 80€</p>
+                        <p><strong>Uključeno:</strong> Oprema i vodiči</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-clipboard-list"></i> Program</h4>
+                        <p><strong>Subota:</strong> Teorija i oprema</p>
+                        <p><strong>Nedjelja:</strong> Praksa na planini</p>
+                        <p><strong>Polaznici:</strong> Max 15 osoba</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Uvjeti</h4>
+                        <p>Osnovno planinarenje</p>
+                        <p>Dobra fizička kondicija</p>
+                        <p>Zimska odjeća</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Turistička zajednica</h3>
+                <p>Turistička zajednica Općine Tomislavgrad pos
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 Turistička zajednica Općine Tomislavgrad. Sva prava zadržana.</p>
+        </div>
+    </footer>
+
+<script>
+    // Gallery images array
+    const galleryImages = [
+        'images/galerija1.jpg',
+        'images/galerija2.jpg',
+        'images/galerija3.jpg',
+        'images/galerija4.jpg',
+        'images/galerija5.jpg',
+        'images/galerija6.jpg',
+        'images/galerija7.jpg',
+        'images/galerija8.jpg',
+        'images/galerija9.jpg',
+        'images/galerija10.jpg',
+        'images/galerija11.jpg',
+        'images/galerija12.jpg'
+    ];
+
+    let currentImageIndex = 0;
+
+    // Hash-based page navigation
+    function showPage(page) {
+        window.location.hash = page;
+    }
+
+    // Hash-based detail navigation
+    function showDetail(type, id) {
+        window.location.hash = `detail-${id}`;
+    }
+
+    // Route handler
+    function handleRoute() {
+        const hash = window.location.hash.substring(1); // Remove #
+        
+        // Hide all pages and detail pages
+        document.querySelectorAll('.page-section').forEach(section => {
+            section.classList.remove('active');
+        });
+        document.querySelectorAll('.detail-page').forEach(section => {
+            section.classList.remove('active');
+        });
+        
+        // Show hero only for home page
+        document.getElementById('home-hero').style.display = 'none';
+        
+        // Handle routes
+        if (hash.startsWith('detail-')) {
+            const detailId = hash.substring(7); // Remove 'detail-'
+            const detailPage = document.getElementById(`detail-${detailId}`);
+            if (detailPage) {
+                detailPage.classList.add('active');
+            } else {
+                // Fallback to home
+                showHome();
+            }
+        } else if (hash === 'home' || hash === '') {
+            showHome();
+        } else {
+            const page = document.getElementById(`${hash}-page`);
+            if (page) {
+                page.classList.add('active');
+                document.getElementById('home-hero').style.display = 'none';
+            } else {
+                showHome();
+            }
+        }
+        
+        // Close mobile menu
+        document.querySelector('.nav-links').classList.remove('active');
+        
+        // Scroll to top
+        window.scrollTo(0, 0);
+    }
+
+    function showHome() {
+        document.getElementById('home-page').classList.add('active');
+        document.getElementById('home-hero').style.display = 'flex';
+    }
+
+    // Lightbox functionality
+    function openLightbox(index) {
+        currentImageIndex = index;
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightboxImage');
+        
+        lightboxImage.src = galleryImages[currentImageIndex];
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        const lightbox = document.getElementById('lightbox');
+        lightbox.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+
+    function navigateLightbox(direction) {
+        currentImageIndex += direction;
+        
+        if (currentImageIndex < 0) {
+            currentImageIndex = galleryImages.length - 1;
+        } else if (currentImageIndex >= galleryImages.length) {
+            currentImageIndex = 0;
+        }
+        
+        document.getElementById('lightboxImage').src = galleryImages[currentImageIndex];
+    }
+
+    // Event listeners
+    document.addEventListener('DOMContentLoaded', function() {
+        // Handle initial route
+        handleRoute();
+        
+        // Handle hash changes
+        window.addEventListener('hashchange', handleRoute);
+        
+        // Lightbox event listeners
+        document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+        document.getElementById('lightboxPrev').addEventListener('click', () => navigateLightbox(-1));
+        document.getElementById('lightboxNext').addEventListener('click', () => navigateLightbox(1));
+        
+        // Close lightbox on background click
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLightbox();
+            }
+        });
+        
+        // Keyboard navigation for lightbox
+        document.addEventListener('keydown', function(e) {
+            const lightbox = document.getElementById('lightbox');
+            if (lightbox.classList.contains('active')) {
+                if (e.key === 'Escape') {
+                    closeLightbox();
+                } else if (e.key === 'ArrowLeft') {
+                    navigateLightbox(-1);
+                } else if (e.key === 'ArrowRight') {
+                    navigateLightbox(1);
+                }
+            }
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Form submission
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Hvala Vam na poruci! Odgovorit ćemo u najkraćem mogućem roku.');
+                this.reset();
+            });
+        });
+
+        // Close mobile menu when clicking on links
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+
+        // Close mobile menu when clicking on footer links
+        document.querySelectorAll('.footer-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+    });
+</script>
